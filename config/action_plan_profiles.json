@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "description": "Local action-plan profiles used by wrappers after TradingAgents completes. This file defines horizons and standardized post-run report sections without modifying upstream TradingAgents code.",
+  "default": {
+    "horizon": "2w",
+    "style": "short_trade",
+    "sections": ["short_trade", "swing_hold", "risk_stop", "market_structure", "data_quality"]
+  },
+  "horizons": {
+    "1w": {
+      "name_zh": "未来一周",
+      "duration": "1-5 trading days",
+      "primary_use": "very short-term trade setup and confirmation"
+    },
+    "2w": {
+      "name_zh": "未来两周",
+      "duration": "6-10 trading days",
+      "primary_use": "short-term trading and near-term catalyst/risk monitoring"
+    },
+    "swing_2_8w": {
+      "name_zh": "波段 2-8 周",
+      "duration": "2-8 weeks",
+      "primary_use": "swing holding plan and staged add/trim logic"
+    },
+    "position_3_6m": {
+      "name_zh": "3-6 个月配置",
+      "duration": "3-6 months",
+      "primary_use": "medium-term position thesis; not the default for short-trade prompts"
+    }
+  },
+  "horizon_aliases": {
+    "next_week": "1w",
+    "下周": "1w",
+    "一周": "1w",
+    "1week": "1w",
+    "two_weeks": "2w",
+    "下两周": "2w",
+    "未来两周": "2w",
+    "两周": "2w",
+    "2weeks": "2w",
+    "short": "2w",
+    "短线": "2w",
+    "swing": "swing_2_8w",
+    "波段": "swing_2_8w",
+    "中期": "position_3_6m",
+    "配置": "position_3_6m"
+  },
+  "styles": {
+    "short_trade": {
+      "name_zh": "短线交易",
+      "default_horizon": "2w",
+      "include_sections": ["short_trade", "swing_hold", "risk_stop", "market_structure", "data_quality"],
+      "exclude": ["3-6 month allocation unless explicitly requested"],
+      "decision_policy": "candidate trade view; require trigger and invalidation conditions"
+    },
+    "swing_hold": {
+      "name_zh": "波段持有",
+      "default_horizon": "swing_2_8w",
+      "include_sections": ["swing_hold", "short_trade", "risk_stop", "market_structure", "data_quality"],
+      "decision_policy": "holding plan with staged add/trim and thesis invalidation"
+    },
+    "position": {
+      "name_zh": "中期配置",
+      "default_horizon": "position_3_6m",
+      "include_sections": ["swing_hold", "risk_stop", "data_quality"],
+      "decision_policy": "allocation view; short-term noise is secondary"
+    }
+  },
+  "decision_modes": {
+    "trade_entry": {
+      "name_zh": "短线入场决策",
+      "meaning": "重点回答空仓新资金现在是否应该开仓、等待触发或不交易。"
+    },
+    "position_management": {
+      "name_zh": "已有仓位管理",
+      "meaning": "重点回答已有仓位是否继续持有、加仓、减仓或离场。"
+    },
+    "allocation": {
+      "name_zh": "组合配置视角",
+      "meaning": "重点回答相对基准权重的增减配，不等同于立即买卖。"
+    }
+  },
+  "position_statuses": {
+    "none": {
+      "name_zh": "当前无仓位",
+      "meaning": "必须直接回答新资金是否现在入场，不要只写已有仓位管理。"
+    },
+    "existing": {
+      "name_zh": "已有仓位",
+      "meaning": "必须优先回答持仓管理，包括加仓、继续持有、减仓或离场。"
+    },
+    "unknown": {
+      "name_zh": "仓位未知",
+      "meaning": "必须分开写新开仓和已有仓位两套动作。"
+    }
+  },
+  "risk_profiles": {
+    "conservative": {
+      "name_zh": "保守",
+      "meaning": "宁可错过，不追高；BUY_NOW 门槛最高，通常要求回踩或突破后的正常交易日确认。"
+    },
+    "balanced": {
+      "name_zh": "平衡",
+      "meaning": "默认档位；趋势、触发、失效位和风险收益比明确时，可以允许试探性 BUY_NOW。"
+    },
+    "aggressive_short": {
+      "name_zh": "短线激进",
+      "meaning": "动量触发时可以更早试仓，但必须配更小仓位和更紧止损。"
+    }
+  },
+  "execution_labels": {
+    "BUY_NOW": {
+      "name_zh": "现在可买",
+      "meaning": "Current analysis-date price already satisfies the entry setup. New position or add-on can be executed now according to sizing and stop rules.",
+      "requires": ["bullish or overweight conclusion", "entry trigger already met", "no unresolved special-market confirmation requirement", "clear invalidation level"]
+    },
+    "BUY_PULLBACK": {
+      "name_zh": "等回踩买",
+      "meaning": "Bullish candidate, but current price is not attractive enough or is near resistance. Buy only if price pulls back to the stated support/EMA/VWMA zone and stabilizes.",
+      "requires": ["bullish directional bias", "specific pullback zone", "stabilization or support-hold condition", "stop or invalidation level"]
+    },
+    "BUY_BREAKOUT_CONFIRM": {
+      "name_zh": "等突破确认买",
+      "meaning": "Bullish candidate, but buy only after a breakout above the stated resistance and follow-through confirmation.",
+      "requires": ["bullish directional bias", "specific breakout level", "confirmation sessions or follow-through rule", "failed-breakout invalidation"]
+    },
+    "HOLD_EXISTING": {
+      "name_zh": "已有仓位持有",
+      "meaning": "Existing positions can be managed or held, but opening a new position is not recommended at the current setup.",
+      "requires": ["hold/add/trim rules for existing position", "clear condition that would upgrade or downgrade the view"]
+    },
+    "REDUCE_OR_EXIT": {
+      "name_zh": "减仓或退出",
+      "meaning": "Risk is high or invalidation has been triggered. Existing position should be reduced or exited according to the stated risk rule.",
+      "requires": ["triggered or near-triggered invalidation", "risk event or technical breakdown", "clear re-entry condition if applicable"]
+    },
+    "WATCH_ONLY": {
+      "name_zh": "只观察",
+      "meaning": "Evidence is mixed or incomplete. Do not trade until a new trigger or new report appears.",
+      "requires": ["mixed evidence, weak confidence, or no actionable price setup"]
+    },
+    "NO_TRADE": {
+      "name_zh": "不交易",
+      "meaning": "The setup is invalid, too risky, data quality is insufficient, or the report does not support a trade.",
+      "requires": ["invalid setup, unacceptable risk/reward, missing critical data, or strong bearish conclusion"]
+    }
+  },
+  "sections": {
+    "short_trade": {
+      "title_zh": "短线交易计划",
+      "time_window": "1-10 trading days",
+      "must_include": ["directional bias", "entry trigger", "do-not-chase condition", "key support/resistance", "follow-through confirmation"]
+    },
+    "swing_hold": {
+      "title_zh": "波段持有计划",
+      "time_window": "2-8 weeks",
+      "must_include": ["hold/add/trim logic", "trend thesis", "catalysts to monitor", "thesis invalidation"]
+    },
+    "risk_stop": {
+      "title_zh": "风险止损方案",
+      "time_window": "active while trade is open",
+      "must_include": ["technical invalidation", "event invalidation", "position sizing guidance", "what would make the report unusable"]
+    },
+    "market_structure": {
+      "title_zh": "市场结构事件调整",
+      "time_window": "analysis date and following confirmation sessions",
+      "must_include": ["special-day flags", "volume/ATR discounting", "confirmation sessions"]
+    },
+    "data_quality": {
+      "title_zh": "数据质量与置信度",
+      "time_window": "this run",
+      "must_include": ["missing data", "weak evidence", "source conflicts", "final confidence adjustment"]
+    }
+  }
+}

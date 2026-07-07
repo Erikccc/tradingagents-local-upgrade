@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "description": "Theme-to-ticker universes used by local wrappers. This file does not modify TradingAgents upstream code.",
+  "universes": {
+    "mega_tech": {
+      "name_zh": "大科技",
+      "aliases_zh": ["科技股", "大科技", "美股七姐妹", "Mag7", "Magnificent 7"],
+      "tickers": ["MSFT", "AAPL", "GOOGL", "AMZN", "META", "NVDA", "TSLA"],
+      "notes": "Large-cap US technology leaders."
+    },
+    "semiconductors_ai": {
+      "name_zh": "AI 半导体",
+      "aliases_zh": ["AI芯片", "芯片股", "半导体", "AI半导体"],
+      "tickers": ["NVDA", "AMD", "AVGO", "TSM", "ASML", "ARM", "MRVL", "QCOM", "INTC"],
+      "notes": "AI accelerators, fabless semiconductors, foundry, and related semiconductor leaders."
+    },
+    "semiconductor_equipment": {
+      "name_zh": "半导体设备",
+      "aliases_zh": ["半导体设备", "晶圆设备", "设备股"],
+      "tickers": ["ASML", "AMAT", "LRCX", "KLAC", "TER"],
+      "notes": "Semiconductor manufacturing and testing equipment."
+    },
+    "memory_storage": {
+      "name_zh": "存储股",
+      "aliases_zh": ["存储", "内存", "硬盘", "存储股"],
+      "tickers": ["MU", "SNDK", "WDC", "STX", "NTAP", "SIMO"],
+      "planned_tickers": ["SKHY"],
+      "watchlist": ["SK hynix Nasdaq ADR planned ticker SKHY", "PSTG"],
+      "notes": "US-traded memory, NAND flash, HDD, storage infrastructure, and storage-controller exposure. SKHY is kept as a planned Nasdaq ADR ticker for SK hynix until market data is available. SNDK is Sandisk, the Western Digital flash-memory spin-off/relisted name."
+    },
+    "cloud_datacenter": {
+      "name_zh": "云和数据中心",
+      "aliases_zh": ["云计算", "数据中心", "AI基建", "云和数据中心"],
+      "tickers": ["MSFT", "AMZN", "GOOGL", "ORCL", "DELL", "SMCI", "VRT", "ANET"],
+      "notes": "Cloud platforms and AI/data-center infrastructure."
+    },
+    "software_saas": {
+      "name_zh": "软件 / SaaS",
+      "aliases_zh": ["软件股", "SaaS", "企业软件"],
+      "tickers": ["CRM", "NOW", "ADBE", "SNOW", "DDOG", "MDB", "PLTR", "NET"],
+      "notes": "Enterprise software, data, observability, and cloud application platforms."
+    },
+    "cybersecurity": {
+      "name_zh": "网络安全",
+      "aliases_zh": ["安全股", "网络安全", "cybersecurity"],
+      "tickers": ["CRWD", "PANW", "ZS", "FTNT", "NET", "OKTA"],
+      "notes": "Cybersecurity platforms and identity/security infrastructure."
+    },
+    "quantum": {
+      "name_zh": "量子计算",
+      "aliases_zh": ["量子股", "量子计算"],
+      "tickers": ["IONQ", "RGTI", "QBTS", "QUBT"],
+      "notes": "Public quantum-computing themed equities; high volatility and early-stage risk."
+    },
+    "robotics_automation": {
+      "name_zh": "机器人 / 自动化",
+      "aliases_zh": ["机器人", "自动化", "工业自动化"],
+      "tickers": ["ISRG", "TER", "SYM", "ABBNY", "ROCK", "TSLA"],
+      "notes": "Robotics, automation, industrial controls, and autonomous systems exposure."
+    },
+    "airlines": {
+      "name_zh": "航空股",
+      "aliases_zh": ["航空公司", "航空股", "airlines"],
+      "tickers": ["DAL", "UAL", "AAL", "LUV", "ALK", "JBLU"],
+      "notes": "Passenger airlines."
+    },
+    "space": {
+      "name_zh": "航天 / 太空",
+      "aliases_zh": ["航天股", "太空股", "SpaceX相关", "商业航天"],
+      "tickers": ["SPCX", "RKLB", "ASTS", "LUNR", "SPCE", "PL", "SATL", "BA"],
+      "private_or_watchlist": ["SpaceX"],
+      "notes": "Commercial space and aerospace exposure. SPCX is included for SpaceX if the active market-data provider resolves it; SpaceX is kept as an alias/watchlist name for news context."
+    },
+    "defense": {
+      "name_zh": "国防军工",
+      "aliases_zh": ["军工", "国防", "导弹", "defense"],
+      "tickers": ["LMT", "NOC", "RTX", "GD", "HII", "LHX"],
+      "notes": "Major defense contractors and military/aerospace suppliers."
+    },
+    "electric_vehicles": {
+      "name_zh": "电动车",
+      "aliases_zh": ["EV", "电动车", "新能源车"],
+      "tickers": ["TSLA", "RIVN", "LCID", "NIO", "XPEV", "LI"],
+      "notes": "EV manufacturers and related high-beta auto names."
+    },
+    "energy_oil_gas": {
+      "name_zh": "能源 / 油气",
+      "aliases_zh": ["石油", "能源", "油气", "传统能源"],
+      "tickers": ["XOM", "CVX", "COP", "SLB", "OXY", "EOG"],
+      "notes": "Integrated oil, E&P, and oilfield services."
+    },
+    "nuclear_uranium": {
+      "name_zh": "核能 / 铀",
+      "aliases_zh": ["核电", "铀矿", "小堆", "核能"],
+      "tickers": ["CEG", "VST", "CCJ", "UUUU", "LEU", "SMR"],
+      "notes": "Nuclear power, uranium, and small modular reactor exposure."
+    },
+    "solar_renewables": {
+      "name_zh": "太阳能 / 新能源",
+      "aliases_zh": ["光伏", "太阳能", "新能源"],
+      "tickers": ["FSLR", "ENPH", "SEDG", "RUN", "NEE"],
+      "notes": "Solar manufacturers/installers and renewable utility exposure."
+    },
+    "large_banks": {
+      "name_zh": "大银行",
+      "aliases_zh": ["银行股", "金融股", "大银行"],
+      "tickers": ["JPM", "BAC", "WFC", "C", "GS", "MS"],
+      "notes": "Large US banks and investment banks."
+    },
+    "fintech": {
+      "name_zh": "金融科技",
+      "aliases_zh": ["支付", "券商", "金融科技", "fintech"],
+      "tickers": ["V", "MA", "PYPL", "SQ", "COIN", "HOOD"],
+      "notes": "Payments, brokerages, and digital-finance platforms."
+    },
+    "crypto_equities": {
+      "name_zh": "加密相关股票",
+      "aliases_zh": ["比特币相关", "加密股", "crypto stocks"],
+      "tickers": ["COIN", "MSTR", "MARA", "RIOT", "CLSK", "HOOD"],
+      "notes": "Equities with meaningful cryptocurrency exposure."
+    },
+    "large_pharma": {
+      "name_zh": "大药厂",
+      "aliases_zh": ["医药股", "制药", "大药厂"],
+      "tickers": ["LLY", "NVO", "MRK", "PFE", "ABBV", "JNJ", "AMGN"],
+      "notes": "Large-cap pharmaceutical and healthcare companies."
+    },
+    "biotech": {
+      "name_zh": "生物科技",
+      "aliases_zh": ["biotech", "生科", "生物科技"],
+      "tickers": ["MRNA", "REGN", "GILD", "BIIB", "VRTX", "CRSP"],
+      "notes": "Biotech and genetic medicine exposure."
+    },
+    "consumer_retail": {
+      "name_zh": "消费 / 零售",
+      "aliases_zh": ["消费股", "零售股", "消费", "零售"],
+      "tickers": ["WMT", "COST", "TGT", "HD", "LOW", "MCD", "SBUX", "NKE"],
+      "notes": "Retail, restaurants, home improvement, and consumer brands."
+    },
+    "china_internet": {
+      "name_zh": "中国互联网",
+      "aliases_zh": ["中概互联网", "中概科技", "中国科技"],
+      "tickers": ["BABA", "JD", "PDD", "BIDU", "TCEHY", "NTES", "BILI"],
+      "notes": "US-listed or OTC China internet and platform companies."
+    },
+    "industrials_infrastructure": {
+      "name_zh": "工业 / 基建",
+      "aliases_zh": ["工业股", "基建", "工业"],
+      "tickers": ["CAT", "DE", "GE", "ETN", "HON", "MMM"],
+      "notes": "Industrial machinery, infrastructure, and electrical equipment."
+    },
+    "logistics_rail": {
+      "name_zh": "物流 / 铁路",
+      "aliases_zh": ["物流", "运输", "铁路"],
+      "tickers": ["UPS", "FDX", "UNP", "CSX", "NSC"],
+      "notes": "Parcel logistics, freight, and railroads."
+    }
+  }
+}

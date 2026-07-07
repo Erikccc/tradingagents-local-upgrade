@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "description": "Local market-structure calendar flags used by wrappers and post-run review. This file does not modify TradingAgents upstream code.",
+  "scope": "US equities and US-listed ETFs/options",
+  "default_adjustments": {
+    "short_horizon_confidence": "downgrade_one_level",
+    "single_day_volume_signal": "discount",
+    "single_day_breakout_or_breakdown": "requires_follow_through",
+    "atr_and_realized_volatility": "discount_event_day_spike",
+    "recommended_follow_through_sessions": 3,
+    "do_not_treat_as_standalone_directional_signal": true
+  },
+  "event_types": {
+    "monthly_options_expiration": {
+      "meaning": "Standard listed equity/options monthly expiration window.",
+      "typical_effect": ["higher_volume", "pinning_or_unpinning", "dealer_hedging_flows"],
+      "short_term_relevance": "high"
+    },
+    "weekly_options_expiration": {
+      "meaning": "Weekly options expiration for active single names and ETFs.",
+      "typical_effect": ["higher_intraday_noise", "dealer_hedging_flows"],
+      "short_term_relevance": "medium"
+    },
+    "triple_witching": {
+      "meaning": "Quarterly simultaneous expiration of stock options, index options, and index futures.",
+      "typical_effect": ["higher_volume", "higher_volatility", "mechanical_rebalancing_flows"],
+      "short_term_relevance": "very_high"
+    },
+    "russell_reconstitution": {
+      "meaning": "FTSE Russell annual index reconstitution / rebalance.",
+      "typical_effect": ["very_high_close_volume", "index_fund_rebalance_flows", "single_name_dislocations"],
+      "short_term_relevance": "very_high"
+    },
+    "quarter_end_rebalance_window": {
+      "meaning": "Quarter-end institutional, pension, ETF, and portfolio rebalance window.",
+      "typical_effect": ["flow_driven_price_action", "factor_rotation", "volume_distortion"],
+      "short_term_relevance": "high"
+    },
+    "holiday_schedule_shift": {
+      "meaning": "Market holiday shifts normal expiration or settlement timing.",
+      "typical_effect": ["compressed_trading_week", "changed_expiration_timing", "liquidity_distortion"],
+      "short_term_relevance": "high"
+    }
+  },
+  "events": {
+    "2026-06-18": {
+      "label": "June 2026 triple witching shifted earlier by Juneteenth market holiday",
+      "event_types": ["triple_witching", "monthly_options_expiration", "holiday_schedule_shift"],
+      "severity": "very_high",
+      "confidence": "confirmed",
+      "source_notes": [
+        "Juneteenth 2026 closed US stock markets on 2026-06-19, shifting the quarterly expiration pressure to 2026-06-18."
+      ],
+      "adjustments": {
+        "short_horizon_confidence": "downgrade_one_level",
+        "recommended_follow_through_sessions": 3
+      }
+    },
+    "2026-06-26": {
+      "label": "FTSE Russell reconstitution and quarter-end rebalance window",
+      "event_types": ["russell_reconstitution", "quarter_end_rebalance_window", "weekly_options_expiration"],
+      "severity": "very_high",
+      "confidence": "confirmed",
+      "source_notes": [
+        "FTSE Russell reconstitution occurred after the close on 2026-06-26.",
+        "Quarter-end rebalance flows can distort volume, volatility, and closing auction behavior."
+      ],
+      "adjustments": {
+        "short_horizon_confidence": "downgrade_one_level",
+        "single_day_volume_signal": "strongly_discount",
+        "single_day_breakout_or_breakdown": "requires_follow_through",
+        "recommended_follow_through_sessions": 3
+      }
+    }
+  },
+  "review_note_template": {
+    "title": "Market Structure Event Adjustment",
+    "summary": "This analysis date is flagged as a special market-structure day. Volume, ATR, and single-day breakout or breakdown signals should be discounted and confirmed over the next normal sessions.",
+    "decision_policy": "Treat the TradingAgents result as a candidate view, not a standalone trade trigger, until follow-through confirms it."
+  }
+}

@@ -1,0 +1,15 @@
+TradingAgents Local Upgrade
+
+This repository contains local wrapper scripts, configuration, and notes that
+extend a local installation of TauricResearch/TradingAgents.
+
+Upstream project:
+https://github.com/TauricResearch/TradingAgents
+
+Upstream license:
+Apache License 2.0
+
+This repository is not an official TauricResearch/TradingAgents release. The
+wrapper layer is intended to keep upstream source files unchanged while adding
+local workflows such as deterministic market evidence injection, daily scanner,
+action-plan generation, PDF export, and trade-cycle updates.

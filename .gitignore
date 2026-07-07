@@ -1,0 +1,43 @@
+# Python / local env
+__pycache__/
+*.py[cod]
+.venv/
+.venvs/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.*
+
+# TradingAgents local runtime outputs
+logs/
+cache/
+memory/
+tmp/
+results/
+tradingagents_results/
+ollama/
+mamba-root/
+micromamba/
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+
+# Reports and generated PDFs
+*.pdf
+console_transcript.txt
+summary.json
+*_market_snapshot.json
+*_market_snapshot.md
+*_daily_update.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
